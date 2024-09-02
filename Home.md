@@ -25,11 +25,10 @@ On my Linux Management Workstation I
 username@WIN11-DEVEL C:\Users\username> wsl --install -d Debian
 username@WIN11-DEVEL C:\Users\username> wsl
 ```
-- You are now in the Linux subsystem. Use your favorite editor. If not available you can install it with `apt`. You need it to create cofiguration files. Create this file for the MS Windows development environment. For details look at [Use the Microsoft C++ toolset from the command line](https://learn.microsoft.com/en-us/cpp/build/building-on-the-command-line) and [how to fix "WARNING: terminal is not fully functional" error in command console?](https://stackoverflow.com/questions/11219266/how-to-fix-warning-terminal-is-not-fully-functional-error-in-command-console#comment31504293_11219295)
+- You are now in the Linux subsystem. Use your favorite editor. If not available you can install it with `apt`. You need it to create cofiguration files. Create this file for the MS Windows development environment. For details look at [Use the Microsoft C++ toolset from the command line](https://learn.microsoft.com/en-us/cpp/build/building-on-the-command-line)
 ```
 username@win11-devel:/mnt/c/Users/username$ cat setenv.bat
 "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvarsall.bat" amd64
-setx TERM=msys /M
 ```
 - For managing directory and file permissions create this file. For detailed information look at [Fix Windows Subsystem for Linux (WSL) File Permissions](https://www.turek.dev/posts/fix-wsl-file-permissions/)
 ```
@@ -43,9 +42,9 @@ options = "metadata,umask=22,fmask=111"`
 
 From the Linux Workstation:
 
-- To start working
+- To start working note [how to fix "WARNING: terminal is not fully functional" error in command console?](https://stackoverflow.com/questions/11219266/how-to-fix-warning-terminal-is-not-fully-functional-error-in-command-console#comment31504293_11219295) and set `TERM=msys`:
 ```
-~$ ssh win11-devel
+~$ TERM=msys ssh win11-devel
 username@WIN11-DEVEL C:\Users\username> setenv.bat
 username@WIN11-DEVEL C:\Users\username> wsl
 username@win11-devel:/mnt/c/Users/username$ sudo mkdir /run/screen --mode=777 && screen   # if you like to use it. Maybe you have to install screen before.
