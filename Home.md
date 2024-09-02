@@ -11,39 +11,51 @@ On the MS Windows 11 device
   check: Checkout as is, commit Unix style line endings<br/>
 - If you use the Remote Desktop as I do then you can enable it<br/>
   (System -> For developers -> Remote Desktop = ON)<br/>
-  I do not have a Domain server providing a Microsoft Windows Domain. So I have to **uncheck** "Require devices to use Network level Authentication to connect (Recommended)".
+  I do not have a Domain server providing a Microsoft Windows Domain. So I have to **uncheck** "Require devices to use Network level Authentication to connect (Recommended)". As responsible developer you should have a protected environment so that the given warnings shouldn't matter.
 
 On my Linux Management Workstation I
-- install **rdesktop**<br/>
-  (`sudo apt install rdesktop`)<br/>
-  and use it.
-- ssh into then MS Windows device (e.g. `win11-devel`) and install **wsl** [How to install Linux on Windows with WSL](https://learn.microsoft.com/en-us/windows/wsl/install):<br/>
-`~$ ssh win11-devel`<br/>
-`username@WIN11-DEVEL C:\Users\username> wsl --install -d Debian`<br/>
-`username@WIN11-DEVEL C:\Users\username> wsl`
-- You are now in the Linux subsystem. Use your favorite editor. If not available you can install it with `apt`. You need it to create cofiguration files. Create this file for the MS Windows development environment. For details look at [Use the Microsoft C++ toolset from the command line](https://learn.microsoft.com/en-us/cpp/build/building-on-the-command-line) and [how to fix "WARNING: terminal is not fully functional" error in command console?](https://stackoverflow.com/questions/11219266/how-to-fix-warning-terminal-is-not-fully-functional-error-in-command-console#comment31504293_11219295)<br/>
-`username@win11-devel:/mnt/c/Users/username$ cat setenv.bat`<br/>
-`"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvarsall.bat" amd64`<br/>
-`setx TERM=msys /M`
-- For managing directory and file permissions create this file. For detailed information look at [Fix Windows Subsystem for Linux (WSL) File Permissions](https://www.turek.dev/posts/fix-wsl-file-permissions/)<br/>
-`username@win11-devel:/mnt/c/Users/username$ cat /etc/wsl.conf`<br/>
-`[automount]`<br/>
-`# umask value masks out (i.e. unsets) the group and others write bit for both files and directories`<br/>
-`# fmask value masks out the user, group and others execute bit for just files`<br/>
-`options = "metadata,umask=22,fmask=111"`
+- install **rdesktop** and use it:
+```
+sudo apt install rdesktop
+```
+- ssh into then MS Windows device (e.g. `win11-devel`), install **wsl** [How to install Linux on Windows with WSL](https://learn.microsoft.com/en-us/windows/wsl/install), and start it:
+```
+~$ ssh win11-devel
+username@WIN11-DEVEL C:\Users\username> wsl --install -d Debian
+username@WIN11-DEVEL C:\Users\username> wsl
+```
+- You are now in the Linux subsystem. Use your favorite editor. If not available you can install it with `apt`. You need it to create cofiguration files. Create this file for the MS Windows development environment. For details look at [Use the Microsoft C++ toolset from the command line](https://learn.microsoft.com/en-us/cpp/build/building-on-the-command-line) and [how to fix "WARNING: terminal is not fully functional" error in command console?](https://stackoverflow.com/questions/11219266/how-to-fix-warning-terminal-is-not-fully-functional-error-in-command-console#comment31504293_11219295)
+```
+username@win11-devel:/mnt/c/Users/username$ cat setenv.bat
+"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvarsall.bat" amd64
+setx TERM=msys /M
+```
+- For managing directory and file permissions create this file. For detailed information look at [Fix Windows Subsystem for Linux (WSL) File Permissions](https://www.turek.dev/posts/fix-wsl-file-permissions/)
+```
+username@win11-devel:/mnt/c/Users/username$ cat /etc/wsl.conf
+[automount]
+# umask value masks out (i.e. unsets) the group and others write bit for both files and directories
+# fmask value masks out the user, group and others execute bit for just files
+options = "metadata,umask=22,fmask=111"`
+```
 - For MS Windows it is always a good idea to reboot after some installation and configuration. So logout on all sessions and do it.
 
 From the Linux Workstation:
 
-- To start working<br/>
-`~$ ssh win11-devel`<br/>
-`username@WIN11-DEVEL C:\Users\username> setenv.bat`<br/>
-`username@WIN11-DEVEL C:\Users\username> wsl`<br/>
-`username@win11-devel:/mnt/c/Users/username$ mkdir -p devel/UPnP-dev/`<br/>
-`username@win11-devel:/mnt/c/Users/username$ cd devel/UPnP-dev/`<br/>
-`username@win11-devel:/mnt/c/Users/username$ chmod u+x '/mnt/c/Program Files/Git/cmd/git.exe'   # only one time needed`<br/>
-`username@win11-devel:/mnt/c/Users/username$ git.exe clone https://github.com/UPnPsdk/UPnPsdk.git UPnPsdk-project/`<br/>
-`username@win11-devel:/mnt/c/Users/username$ chmod u+x '/mnt/c/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe'   # only one time needed`<br/>
-`username@win11-devel:/mnt/c/Users/username$ cmake.exe -S . -B build -D UPnPsdk_WITH_GOOGLETEST=ON -D UPnPsdk_WITH_OPENSSL=OFF`
-- Run tests:<br/>
-`username@win11-devel:/mnt/c/Users/username$ pwsh.exe -c "[System.Environment]::SetEnvironmentVariable('GITHUB_ACTIONS', 'set'); [System.Environment]::SetEnvironmentVariable('UPnPsdk_DEBUG', 'set'); cd .\build\; ctest -C Release --timeout 1 --output-on-failure"`
+- To start working
+```
+~$ ssh win11-devel
+username@WIN11-DEVEL C:\Users\username> setenv.bat
+username@WIN11-DEVEL C:\Users\username> wsl
+username@win11-devel:/mnt/c/Users/username$ sudo mkdir /run/screen --mode=777 && screen   # if you like to use it. Maybe you have to install screen before.
+username@win11-devel:/mnt/c/Users/username$ mkdir -p devel/UPnP-dev/
+username@win11-devel:/mnt/c/Users/username$ cd devel/UPnP-dev/
+username@win11-devel:/mnt/c/Users/username$ chmod u+x '/mnt/c/Program Files/Git/cmd/git.exe   # only one time needed
+username@win11-devel:/mnt/c/Users/username$ git.exe clone https://github.com/UPnPsdk/UPnPsdk.git UPnPsdk-project/
+username@win11-devel:/mnt/c/Users/username$ chmod u+x '/mnt/c/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe'   # only one time needed
+username@win11-devel:/mnt/c/Users/username$ cmake.exe -S . -B build -D UPnPsdk_WITH_GOOGLETEST=ON -D UPnPsdk_WITH_OPENSSL=OFF
+```
+- Run tests:
+```
+username@win11-devel:/mnt/c/Users/username$ pwsh.exe -c "[System.Environment]::SetEnvironmentVariable('GITHUB_ACTIONS', 'set'); [System.Environment]::SetEnvironmentVariable('UPnPsdk_DEBUG', 'set'); cd .\build\; ctest -C Release --timeout 1 --output-on-failure"
+```
