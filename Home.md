@@ -33,8 +33,9 @@ On my Linux Management Workstation I
 `options = "metadata,umask=22,fmask=111"`
 - For MS Windows it is always a good idea to reboot after some installation and configuration. So logout on all sessions and do it.
 
-To start working now from the Linux Workstation:
+From the Linux Workstation:
 
+- To start working<br/>
 `~$ ssh win11-devel`<br/>
 `username@WIN11-DEVEL C:\Users\username> setenv.bat`<br/>
 `username@WIN11-DEVEL C:\Users\username> wsl`<br/>
@@ -44,3 +45,5 @@ To start working now from the Linux Workstation:
 `username@win11-devel:/mnt/c/Users/username$ git.exe clone https://github.com/UPnPsdk/UPnPsdk.git UPnPsdk-project/`<br/>
 `username@win11-devel:/mnt/c/Users/username$ chmod u+x '/mnt/c/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe'   # only one time needed`<br/>
 `username@win11-devel:/mnt/c/Users/username$ cmake.exe -S . -B build -D UPnPsdk_WITH_GOOGLETEST=ON -D UPnPsdk_WITH_OPENSSL=OFF`
+- Run tests:<br/>
+`username@win11-devel:/mnt/c/Users/username$ pwsh.exe -c "[System.Environment]::SetEnvironmentVariable('GITHUB_ACTIONS', 'set'); [System.Environment]::SetEnvironmentVariable('UPnPsdk_DEBUG', 'set'); cd .\build\; ctest -C Release --timeout 1 --output-on-failure"`
