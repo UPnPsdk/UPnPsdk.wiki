@@ -16,7 +16,8 @@ On the MS Windows 11 device
 On my Linux Management Workstation I
 - install **rdesktop** and use it:
 ```
-sudo apt install rdesktop
+~$ sudo apt install rdesktop
+~$ rdesktop -u username win11-devel &
 ```
 - ssh into then MS Windows device (e.g. `win11-devel`), install **wsl** [How to install Linux on Windows with WSL](https://learn.microsoft.com/en-us/windows/wsl/install), and start it:
 ```
