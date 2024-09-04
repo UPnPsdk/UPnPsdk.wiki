@@ -30,8 +30,6 @@ username@WIN11-DEVEL C:\Users\username> wsl
 ```
 username@win11-devel:/mnt/c/Users/username$ cat setenv.bat
 set TERM=msys
-@set PATH=%PATH%C:\Users\username\devel\UPnPsdk-dev\UPnPsdk-project\build\bin\Debug;
-@set PATH=%PATH%C:\Users\username\devel\UPnPsdk-dev\UPnPsdk-project\build\bin\Release
 "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvarsall.bat" amd64
 @rem The batch file above will exit directly to the console prompt. Following commands here will never be executed.
 ```
